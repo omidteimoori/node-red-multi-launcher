@@ -90,7 +90,7 @@ npm audit
    - http://localhost:1999
 5. To stop all running instances:
    ```bash
-   pkill node-red
+   pkill -f '^node-red|node-red/red\.js'
    ```
    Closing the Terminal window does not stop the detached Node-RED processes.
 
@@ -136,7 +136,7 @@ npm audit
    - http://localhost:1999
 5. To stop all running instances:
    ```bash
-   pkill node-red
+   pkill -f '^node-red|node-red/red\.js'
    ```
    Closing the terminal that launched the script does not stop the detached Node-RED processes.
 
@@ -146,7 +146,7 @@ npm audit
 
 - macOS:
   ```bash
-  pkill -f 'node_modules/node-red/red.js'
+  pkill -f '^node-red|node-red/red\.js'
   ```
 - Windows:
   ```bat
@@ -154,8 +154,18 @@ npm audit
   ```
 - Linux:
   ```bash
-  pkill -f 'node_modules/node-red/red.js'
+  pkill -f '^node-red|node-red/red\.js'
   ```
+
+Node-RED renames its running process to `node-red` on some systems, so this command matches either name and nothing else.
+
+## Moving to Another Computer
+
+Stop all instances, then zip the whole project folder, including `node_modules/` and `userDir/`. Unzip it anywhere on the other computer and use the launcher as normal. Flows and palette nodes installed from the editor are kept, because each instance finds its `userDir` relative to the project folder.
+
+Copies made with an older version of this launcher are fixed automatically the first time a launcher runs. You can also run `npm run generate` once.
+
+Move between computers with the same operating system and processor type. Nodes that contain compiled code may not work after a move from macOS to Windows, for example. If that happens, run `npm rebuild` in the project root and in each `userDir/instance_<n>` folder.
 
 ## Reset All Instances
 

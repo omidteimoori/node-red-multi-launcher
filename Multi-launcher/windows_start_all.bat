@@ -21,6 +21,19 @@ if not exist "%SETTINGS_DIR%\settings_0.js" (
     pause
     exit /b 1
   )
+) else (
+  rem Settings from an older version hold a fixed path to the computer they
+  rem were generated on. Regenerate them so this copy uses its own userDir.
+  findstr /C:"__dirname" "%SETTINGS_DIR%\settings_0.js" >nul
+  if errorlevel 1 (
+    echo Instance settings point to an old location. Regenerating them now...
+    node "%ROOT_DIR%\Multi-launcher\generate-instances.js"
+    if errorlevel 1 (
+      echo Failed to generate the instance settings.
+      pause
+      exit /b 1
+    )
+  )
 )
 
 set /a INSTANCE_COUNT=0

@@ -14,6 +14,11 @@ fi
 if [ ! -f "$SETTINGS_DIR/settings_0.js" ]; then
   echo "Instance settings not found. Generating them now..."
   node "$BASE_DIR/Multi-launcher/generate-instances.js"
+elif ! grep -q "__dirname" "$SETTINGS_DIR/settings_0.js"; then
+  # Settings from an older version hold a fixed path to the computer they
+  # were generated on. Regenerate them so this copy uses its own userDir.
+  echo "Instance settings point to an old location. Regenerating them now..."
+  node "$BASE_DIR/Multi-launcher/generate-instances.js"
 fi
 
 i=0

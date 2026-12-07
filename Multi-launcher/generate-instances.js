@@ -44,11 +44,13 @@ for (let i = 0; i < INSTANCE_COUNT; i += 1) {
   // Ensure user directory exists
   fs.mkdirSync(userDir, { recursive: true });
 
-  // Generate the settings content with absolute, escaped path
+  // Resolve userDir relative to the settings file at runtime, so the whole
+  // project folder can be zipped and moved to another path or computer.
+  // An absolute path here would keep pointing at the original location.
   const settings = `
 module.exports = {
     uiPort: ${port},
-    userDir: "${path.resolve(userDir).replace(/\\/g, '\\\\')}",
+    userDir: require("path").join(__dirname, "..", "..", "userDir", "${instance}"),
     flowFile: "flows_${instance}.json",
     logging: {
         console: {
